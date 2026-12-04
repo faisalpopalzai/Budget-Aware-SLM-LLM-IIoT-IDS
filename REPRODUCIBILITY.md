@@ -31,6 +31,40 @@ A CUDA-compatible GPU is recommended for language model inference.
 | Confidence threshold | 0.80 |
 | LLM invocation budget | 3 |
 
+
+## X-IIoTID Reproduction
+
+### Dataset and preprocessing
+
+- Original records: 820,834
+- Cleaned records: 820,383
+- Training records: 328,133
+- Validation records: 82,056
+- Evaluation records: 410,194
+- Timestamp-ordered partitioning: 40/10/50
+
+### Experimental configuration
+
+- Intrusion detector: LightGBM
+- Drift monitor: ADWIN (delta = 0.002)
+- Window size: 1,000 records
+- Label delay: One window
+- SLM: Qwen3-1.7B
+- LLM: Qwen3-8B (4-bit quantization)
+- Escalation confidence threshold: 0.80
+- Maximum LLM calls: 3
+- Hardware: NVIDIA RTX 5090
+
+### Reproduction procedure
+
+1. Obtain the original X-IIoTID dataset.
+2. Configure the required dependencies and GPU environment.
+3. Open `X-IIoTID/X_IIoTID_SLM_LLM_Validation.ipynb`.
+4. Configure the dataset path.
+5. Execute the notebook sequentially.
+6. Compare the generated outputs against the saved experimental results.
+
+Exact execution times may vary across hardware and software environments. Full environment version matching has not yet been verified.
 ## Running the Experiments
 
 1. Download the TON_IoT network dataset.
