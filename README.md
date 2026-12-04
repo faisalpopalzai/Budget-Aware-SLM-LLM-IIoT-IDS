@@ -51,6 +51,25 @@ The evaluation uses controlled sequential distribution changes rather than verif
 
 The deterministic reviewer ablation achieved identical predictions with lower measured adaptation time, motivating further investigation of when LLM-based review provides additional value.
 
+
+## Cross-Dataset Evaluation
+
+The proposed framework is evaluated on two industrial IoT intrusion detection datasets: TON_IoT and X-IIoTID.
+
+| Evaluation metric | TON_IoT | X-IIoTID |
+|---|---:|---:|
+| Evaluation records | 105,522 | 410,194 |
+| Frozen baseline accuracy | 87.89% | 74.73% |
+| Proposed framework accuracy | 99.21% | 99.51% |
+| LLM-only calls | 15 | 20 |
+| Proposed LLM calls | 1 | 2 |
+| LLM call reduction | 93.33% | 90.00% |
+
+The proposed framework achieved higher detection accuracy than the evaluated baselines on both datasets while substantially reducing LLM invocations compared with LLM-only adaptation. Reduced LLM usage does not necessarily imply lower overall computational cost.
+
+TON_IoT uses a controlled sequential evaluation, while X-IIoTID uses timestamp-ordered evaluation.
+
+The X-IIoTID implementation, experimental results, configuration, and figures are available in the [X-IIoTID directory](./X-IIoTID/).
 ## Repository Contents
 
 | File | Description |
